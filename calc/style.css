@@ -202,7 +202,8 @@ body { padding-top: 43px; }
 /* Salt Cure is a Gen 9 move: not in Run & Bun */
 .row:has(> [data-side=saltCure]) { display: none; }
 /* always three columns, as Null has them: a smaller window shrinks the page instead of moving the Field to the bottom */
-@media (min-width: 721px) and (max-width: 1240px) {
+@media (min-width: 721px) and (max-width: 1400px) {
+  #p0 .tabs, #p1 .tabs { position: static; flex-direction: row; flex-wrap: wrap; margin: 0; } .tabs button { writing-mode: horizontal-tb; padding: 2px 8px; }
   main { width: 1240px; max-width: none; box-sizing: border-box; padding: 0 10px 30px; zoom: var(--fit, 1); }
   .cols { grid-template-columns: minmax(0, 422fr) minmax(0, 389fr) minmax(0, 422fr); } .col.mid { grid-column: auto; grid-row: auto; display: block; }
 }
