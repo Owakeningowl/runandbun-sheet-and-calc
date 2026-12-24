@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Damage Calculator — Run &amp; Bun</title>
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.setAttribute('data-theme', (JSON.parse(localStorage.getItem('rnb-calc-view')) || {}).theme || 'dark'); } catch (e) {}</script>
+</head>
+<body>
+<div class="mode-bar"><a href="../index.html">Trainer Sheet</a><a href="https://may8th1995.github.io/RBDex/">Pokédex</a><a href="index.html" class="is-active" aria-current="page">Calculator</a><button type="button" id="theme" class="theme-toggle">☀ Light</button></div>
+<main>
+  <h1>Pokémon Damage Calculator</h1>
+  <div class="results"><section id="res0"></section><section id="res1"></section></div>
+  <div class="main" aria-live="polite"><p id="big"></p><p id="rolls"></p><p id="hints"></p></div>
+  <div class="cols">
+    <div class="col">
+      <fieldset class="panel poke" id="p0"></fieldset>
+      <fieldset class="panel" id="boxes"></fieldset>
+    </div>
+    <div class="col mid">
+      <fieldset class="panel" id="field"></fieldset>
+      <fieldset class="panel" id="notes"><legend>Battle Notes</legend><textarea id="notetext" aria-label="Notes for this trainer" spellcheck="false"></textarea></fieldset>
+      <fieldset class="panel" id="io">
+        <legend>Import / Export</legend>
+        <textarea id="iotext" aria-label="Showdown sets" spellcheck="false" placeholder="Paste one or more Showdown sets here"></textarea>
+        <div class="center"><button type="button" class="btn big" id="import">Import</button></div>
+        <p class="hint" id="iomsg" role="status"></p>
+        <div class="center"><button type="button" class="gray" id="exbox">Export your Pokémon</button> <button type="button" class="gray" id="exfoe">Export this trainer</button></div>
+      </fieldset>
+    </div>
+    <div class="col">
+      <fieldset class="panel poke" id="p1"></fieldset>
+      <fieldset class="panel" id="foe"></fieldset>
+    </div>
+  </div>
+  <details class="panel" id="table"><summary></summary><div class="scroll"></div></details>
+  <footer>
+    <p>Damage: the Pokémon Showdown calculator’s own engine, created by Honko, maintained by Austin and Kris (<a href="https://github.com/smogon/damage-calc" rel="noopener">Smogon damage-calc</a>, MIT license), running on Run &amp; Bun’s Pokémon, moves and trainers (hack by dekzeh).</p>
+    <p>Layout after the Pokémon Null calculator by ForwardFeed, with thanks to Hzla.</p>
+  </footer>
+</main>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script src="save.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
