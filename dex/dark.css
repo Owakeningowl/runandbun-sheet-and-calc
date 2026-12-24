@@ -1,0 +1,78 @@
+
+/* ============================================================
+   Astral theme for the Run and Bun Pokedex (Showdown pokedex).
+   The damage calc and the dex are different apps with different
+   stylesheets, so this targets the pokedex's own classes.
+   ============================================================ */
+:root{
+  --a-bg:#15181f; --a-panel:#1c2028; --a-panel-2:#20242e;
+  --a-line:#2b3140; --a-ink:#d1d5de; --a-ink-2:#98a0b0; --a-ink-3:#6b7383;
+  --a-accent:#3a4462; --a-accent-2:#485480;
+}
+html, body{ background:var(--a-bg) !important; color:var(--a-ink) !important; }
+
+/* top nav (Pokedex / Calc / Play) — hidden inside the embed */
+.pfx-topbar{ display:none !important; }
+
+
+/* panels */
+.pfx-panel, .pfx-body, .ps-popup, .pfx-panel .pad{
+  background:var(--a-bg) !important; color:var(--a-ink) !important;
+}
+.pfx-panel{ border-color:var(--a-line) !important; }
+
+h1,h2,h3,h4,.pfx-panel h1{ color:var(--a-ink) !important; }
+a{ color:#8fb0e0 !important; }
+a:hover{ color:#b6cdf0 !important; }
+p, li, td, th, label, span{ color:inherit; }
+hr{ border-color:var(--a-line) !important; }
+
+/* search box */
+input[type=text], input[type=search], input.textbox, textarea, select{
+  background:var(--a-panel) !important; color:var(--a-ink) !important;
+  border:1px solid var(--a-line) !important; border-radius:6px !important;
+}
+input::placeholder{ color:var(--a-ink-3) !important; }
+input:focus, select:focus{ border-color:var(--a-accent-2) !important; outline:none !important; }
+
+/* the tab strip (Search / Pokemon / Locations / Moves) */
+.search-tabs, .tabbar, .buttonbar{ background:transparent !important; }
+button, .button, .tabbar button{
+  background:var(--a-panel) !important; color:var(--a-ink-2) !important;
+  border:1px solid var(--a-line) !important; border-radius:6px !important;
+}
+button:hover, .button:hover{ background:var(--a-panel-2) !important; color:var(--a-ink) !important; }
+button.cur, .button.cur, button[aria-selected="true"]{
+  background:var(--a-accent) !important; color:#fff !important;
+  border-color:var(--a-accent-2) !important;
+}
+
+/* result rows (utilichart) */
+.utilichart, .utilichart li, .resultheader, .result{
+  background:var(--a-bg) !important; color:var(--a-ink) !important;
+}
+.utilichart a, .utilichart li a{
+  background:var(--a-panel) !important; color:var(--a-ink) !important;
+  border-color:var(--a-line) !important;
+}
+.utilichart a:hover{ background:var(--a-panel-2) !important; }
+.utilichart .col, .utilichart .colv, .utilichart .numcol{ color:var(--a-ink-2) !important; }
+.utilichart .pokemonnamecol, .utilichart .movenamecol{ color:var(--a-ink) !important; font-weight:600; }
+.resultheader h3, .utilichart h3{
+  background:var(--a-panel-2) !important; color:var(--a-ink-2) !important;
+  border-color:var(--a-line) !important;
+}
+.statbar, .barbg{ background:var(--a-panel-2) !important; }
+
+/* tables */
+table, .dexentry table{ background:var(--a-bg) !important; }
+th{ background:var(--a-panel-2) !important; color:var(--a-ink-2) !important;
+    border-color:var(--a-line) !important; }
+td{ border-color:var(--a-line) !important; }
+tr:nth-child(even) td{ background:var(--a-panel) !important; }
+
+/* keep type/category icons legible on dark */
+img[src*="types"], img[src*="categories"]{ filter:none !important; }
+
+
+.mode-bar a { color: #9fb0cc !important; } .mode-bar a.is-active { color: #9ecbff !important; } html { color-scheme: dark; } .tabbar, .tabbar *, .pfx-body ul, .resultheader { border-color: #2b3140 !important; } ul.tabbar::after, .tabbar::after { background: #1c2028 !important; border-color: #2b3140 !important; } h3, .resultheader h3 { text-shadow: none !important; }

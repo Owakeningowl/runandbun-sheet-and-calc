@@ -194,7 +194,7 @@
   function sync(i) {
     const m = mons[i], E = el[i], sp = D.species[m.species], ty = m.types || sp.t, st = Game.stats(m), nat = D.natures[m.nature] || [];
     if (E.shown !== m.species) {
-      E.shown = m.species; E.sprite.innerHTML = sprite(m.species); E.dex.href = 'https://may8th1995.github.io/RBDex/#pokemon.' + toID(m.species);
+      E.shown = m.species; E.sprite.innerHTML = sprite(m.species); E.dex.href = '../dex/index.html#pokemon/' + ((D.dex || {})[m.species] || toID(m.species));
       const f = formes[sp.k]; E.formrow.hidden = f.length < 2; E.form.innerHTML = f.map(x => option(x, x)).join(''); E.form.value = m.species;
       const mine = own(m.species); E.ability.innerHTML = `<optgroup label="${esc(m.species)}">${mine.map(a => option(a, a)).join('')}</optgroup><optgroup label="Every other ability">${ALL_ABILITIES.filter(a => mine.indexOf(a) < 0).map(a => option(a, a)).join('')}</optgroup>`;
     }
@@ -365,7 +365,7 @@
       <div class="line"><select id="trainer" aria-label="Trainer">${list}</optgroup></select></div>
       <div class="zone">${foes.map((m, j) => `<button type="button" class="mon${j === at ? ' on' : ''}" data-foe="${j}" title="${esc(m.species)}, Lv ${m.level}" aria-label="${esc(m.species)}"${j === at ? ' aria-current="true"' : ''}>${sprite(m.species)}${hurt(m)}</button>`).join('')}</div>
       ${t.f ? `<p class="hint">Permanent ${esc(t.f)}</p>` : ''}<hr>
-      <div class="line"><button type="button" class="gray" id="prev"${tr ? '' : ' disabled'}>Previous Trainer</button><button type="button" class="gray" id="next"${tr < D.trainers.length - 1 ? '' : ' disabled'}>Next Trainer</button><button type="button" class="gray" id="reset" style="margin-left:auto">Reset</button></div>`;
+      <div class="line"><button type="button" class="gray" id="prev"${tr ? '' : ' disabled'}>Previous Trainer</button><button type="button" class="gray" id="next"${tr < D.trainers.length - 1 ? '' : ' disabled'}>Next Trainer</button><button type="button" class="gray" id="reset" style="margin-left:auto">Reset</button></div><p class="hint"><a href="../${D.pages[t.s]}_split.html#t${tr}">Show on the trainer sheet</a></p>`;
   }
   $('foe').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return; const id = b.id || '';
@@ -619,8 +619,10 @@
     if (now) rest(); else later = setTimeout(soon, 120);
   }
   function theme() { document.documentElement.setAttribute('data-theme', view.theme); $('theme').textContent = view.theme === 'dark' ? '☀ Light' : '☾ Dark'; }
-  $('theme').addEventListener('click', () => { view.theme = view.theme === 'dark' ? 'light' : 'dark'; store('rnb-calc-view', view); theme(); });
-  theme(); build(0); build(1); openTrainer(tr, 0);
+  $('theme').addEventListener('click', () => { view.theme = view.theme === 'dark' ? 'light' : 'dark'; store('rnb-calc-view', view); try { localStorage.setItem('rnbsheet-theme', view.theme); } catch (e) {} theme(); });
+  try { view.theme = localStorage.getItem('rnbsheet-theme') || view.theme; } catch (e) {}
+  theme(); build(0); build(1); const asked = () => { const x = location.hash.match(/^#trainer=(\d+)$/); return x && D.trainers[+x[1]] ? +x[1] : null; }; openTrainer(asked() === null ? tr : asked(), 0);
+  window.addEventListener('hashchange', () => { if (asked() !== null) openTrainer(asked(), 0); });
   if (!sprites) {
     const s = document.createElement('script'); s.src = 'sprites.js';
     s.onload = () => { sprites = typeof SPRITES === 'undefined' ? null : SPRITES; el[0].shown = el[1].shown = null; update(true); };

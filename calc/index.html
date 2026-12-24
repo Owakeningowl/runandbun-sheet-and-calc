@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pokémon Damage Calculator — Run &amp; Bun</title>
 <link rel="stylesheet" href="style.css">
-<script>try { document.documentElement.setAttribute('data-theme', (JSON.parse(localStorage.getItem('rnb-calc-view')) || {}).theme || 'dark'); } catch (e) {}</script>
+<script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('rnbsheet-theme') || 'dark'); } catch (e) {}</script>
 </head>
 <body>
-<div class="mode-bar"><a href="../index.html">Trainer Sheet</a><a href="https://may8th1995.github.io/RBDex/">Pokédex</a><a href="index.html" class="is-active" aria-current="page">Calculator</a><button type="button" id="theme" class="theme-toggle">☀ Light</button></div>
+<div class="mode-bar"><a href="../index.html">Trainer Sheet</a><a href="../dex/index.html">Pokédex</a><a href="index.html" class="is-active" aria-current="page">Calculator</a><button type="button" id="theme" class="theme-toggle">☀ Light</button></div>
 <main>
   <h1>Pokémon Damage Calculator</h1>
   <div class="results"><section id="res0"></section><section id="res1"></section></div>

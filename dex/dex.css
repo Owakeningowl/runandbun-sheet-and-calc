@@ -1,0 +1,13 @@
+.pfx-topbar { display: none !important; }
+body { padding-top: 0 !important; }
+#dex { position: relative; }
+.pfx-panel { top: 43px !important; }
+
+
+.mode-bar, .mode-bar * { font-family: sans-serif; box-sizing: content-box; } .mode-bar a:hover { text-decoration: underline; }
+.mode-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; justify-content: center; padding: 7px 10px; background: #e6e9ef; border-bottom: 1px solid #c9cfda; }
+.mode-bar a { padding: 5px 20px; font-size: 13.5px; font-weight: 600; line-height: 15.5px; color: #596275; background: #fff; border: 1px solid #b9c1cf; border-left-width: 0; text-decoration: none; }
+.mode-bar a:first-child { border-left-width: 1px; border-radius: 5px 0 0 5px; } .mode-bar a:nth-of-type(3) { border-radius: 0 5px 5px 0; }
+.mode-bar a.is-active { color: #1d4f91; background: #cfdcf2; }
+.mode-bar .theme-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); height: auto; padding: 6px 12px; font-size: 13px; line-height: normal; color: #596275; background: #fff; border: 1px solid #b9c1cf; border-radius: 5px; cursor: pointer; }
+[data-theme=dark] .mode-bar { background: #0f1115; border-color: #262c38; } [data-theme=dark] .mode-bar a, [data-theme=dark] .mode-bar .theme-toggle { color: #9fb0cc; background: #171b22; border-color: #2c3444; } [data-theme=dark] .mode-bar a.is-active { color: #9ecbff; background: #2b3444; }
