@@ -75,4 +75,4 @@ tr:nth-child(even) td{ background:var(--a-panel) !important; }
 img[src*="types"], img[src*="categories"]{ filter:none !important; }
 
 
-.mode-bar a { color: #9fb0cc !important; } .mode-bar a.is-active { color: #9ecbff !important; } html { color-scheme: dark; } .tabbar, .tabbar *, .pfx-body ul, .resultheader { border-color: #2b3140 !important; } ul.tabbar::after, .tabbar::after { background: #1c2028 !important; border-color: #2b3140 !important; } h3, .resultheader h3 { text-shadow: none !important; }
+.mode-bar a { color: #9fb0cc !important; } .mode-bar a.is-active { color: #9ecbff !important; } html { color-scheme: dark; } .tabbar, .tabbar *, .pfx-body ul, .resultheader { border-color: #2b3140 !important; } .warning, .warning * { color: #ffd9a8 !important; } .warning { background: #3a2a1a !important; border-color: #7a5230 !important; } ul.tabbar::after, .tabbar::after { background: #1c2028 !important; border-color: #2b3140 !important; } h3, .resultheader h3 { text-shadow: none !important; }
